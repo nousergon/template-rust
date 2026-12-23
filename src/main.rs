@@ -47,9 +47,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_log_line_cannot_be_traced_to_its_run() {
+    fn a_log_line_that_cannot_be_traced_to_its_run() {
         let (reader, writer) = io::pipe().unwrap();
-        tracing::subscriber::with_default(json_log(Arc::new(writer)), || start(&["one".into()]));
+        let _ = tracing::subscriber::with_default(json_log(Arc::new(writer)), || start(&["one".into()]));
 
         let lines = io::read_to_string(reader).unwrap();
         let hello = lines.lines().next().unwrap();
